@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#244b32">
+<title>Undangan VIP Haflah Akhirussanah | Wali Santri Pon Pes Hidayatul Mubtadi'ien | Simo</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#14271c;font-family:Arial,sans-serif}
+.app{height:100%;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
+.viewer{height:100%;width:100%;max-width:620px;position:relative;overflow:hidden;background:#14271c;touch-action:pan-y}
+.track{height:100%;display:flex;transition:transform .42s ease;will-change:transform}
+.page{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;background:#14271c}
+.page img{width:100%;height:100%;object-fit:contain;display:block}
+.nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none}
+.nav button,.music,.start{pointer-events:auto;border:0;cursor:pointer;color:white;background:rgba(20,45,29,.72);backdrop-filter:blur(6px)}
+.nav button{width:40px;height:40px;border-radius:50%;font-size:24px}
+.nav button:disabled{opacity:.18}
+.dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);border:0;padding:0}
+.dot.active{width:22px;border-radius:8px;background:#fff}
+.music{position:absolute;right:14px;top:14px;border-radius:30px;padding:10px 14px;font-size:13px}
+.start-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(13,34,22,.5);padding:24px}
+.start{border:1px solid rgba(255,255,255,.7);border-radius:30px;padding:14px 25px;font-size:15px;letter-spacing:.3px}
+.hint{position:absolute;bottom:48px;left:0;right:0;text-align:center;color:white;font-size:11px;text-shadow:0 1px 4px #000;pointer-events:none}
+@media(min-width:621px){.viewer{height:min(100vh,900px);box-shadow:0 0 40px #0008}.page img{object-fit:contain}}
+</style>
+</head>
+<body>
+<div class="app">
+ <main class="viewer" id="viewer" aria-label="Undangan digital">
+  <div class="track" id="track">
+   <section class="page"><img src="halaman-1.jpg" alt="Halaman 1 undangan"></section>
+   <section class="page"><img src="halaman-2.jpg" alt="Halaman 2 undangan"></section>
+   <section class="page"><img src="halaman-3.jpg" alt="Halaman 3 undangan"></section>
+  </div>
+  <div class="nav">
+   <button id="prev" aria-label="Halaman sebelumnya">‹</button>
+   <button id="next" aria-label="Halaman berikutnya">›</button>
+  </div>
+  <button class="music" id="musicBtn">♫ Musik: OFF</button>
+  <div class="dots" id="dots">
+   <button class="dot active" aria-label="Halaman 1"></button>
+   <button class="dot" aria-label="Halaman 2"></button>
+   <button class="dot" aria-label="Halaman 3"></button>
+  </div>
+  <div class="hint">Geser ke kiri atau kanan untuk berpindah halaman</div>
+  <div class="start-screen" id="startScreen"><button class="start" id="openBtn">Buka Undangan</button></div>
+  <audio id="audio" src="musik.mp3" loop preload="none"></audio>
+ </main>
+</div>
+<script>
+const track=document.getElementById('track'), viewer=document.getElementById('viewer');
+const prev=document.getElementById('prev'), next=document.getElementById('next');
+const dots=[...document.querySelectorAll('.dot')], audio=document.getElementById('audio');
+const musicBtn=document.getElementById('musicBtn'), startScreen=document.getElementById('startScreen');
+let page=0, musicOn=false, startX=0, startY=0;
+function show(n){page=Math.max(0,Math.min(2,n));track.style.transform=`translateX(-${page*100}%)`;
+ dots.forEach((d,i)=>d.classList.toggle('active',i===page));prev.disabled=page===0;next.disabled=page===2;}
+prev.onclick=()=>show(page-1);next.onclick=()=>show(page+1);
+dots.forEach((d,i)=>d.onclick=()=>show(i));
+function toggleMusic(){if(musicOn){audio.pause();musicOn=false;musicBtn.textContent='♫ Musik: OFF';}
+ else{audio.play().then(()=>{musicOn=true;musicBtn.textContent='♫ Musik: ON';}).catch(()=>{musicBtn.textContent='♫ Musik tidak tersedia';});}}
+musicBtn.onclick=toggleMusic;
+document.getElementById('openBtn').onclick=()=>{startScreen.style.display='none';toggleMusic();};
+viewer.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
+viewer.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
+ if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){show(page+(dx<0?1:-1));}},{passive:true});
+viewer.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')startX=e.clientX;});
+viewer.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'){const dx=e.clientX-startX;if(Math.abs(dx)>60)show(page+(dx<0?1:-1));}});
+show(0);
+</script>
+</body>
+</html>
