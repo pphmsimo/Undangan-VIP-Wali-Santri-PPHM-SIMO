@@ -1,8 +1,8 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#14271c">
 
@@ -15,6 +15,7 @@
 
 html, body {
   margin: 0;
+  padding: 0;
   width: 100%;
   height: 100%;
   overflow: hidden;
@@ -23,17 +24,16 @@ html, body {
 }
 
 .app {
-  height: 100%;
   width: 100%;
+  height: 100%;
   display: flex;
-  align-items: center;
   justify-content: center;
-  position: relative;
+  align-items: center;
 }
 
 .viewer {
-  height: 100%;
   width: 100%;
+  height: 100%;
   max-width: 620px;
   position: relative;
   overflow: hidden;
@@ -43,8 +43,8 @@ html, body {
 
 /* GESER VERTIKAL */
 .track {
-  height: 100%;
   width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
   transition: transform .65s cubic-bezier(.22,.75,.25,1);
@@ -63,9 +63,9 @@ html, body {
   position: relative;
   overflow: hidden;
   background: #14271c;
+  border: none;
 }
 
-/* GAMBAR UNDANGAN */
 .page img {
   width: 100%;
   height: 100%;
@@ -74,17 +74,17 @@ html, body {
   border: none;
 }
 
-/* KOP HALAMAN PERTAMA */
+/* KOP UNDANGAN VIP */
 .cover-heading {
   flex: 0 0 auto;
   width: 100%;
   padding: 55px 22px 17px;
   text-align: center;
   position: relative;
+  overflow: hidden;
+  color: #f3e5bd;
   background:
     radial-gradient(ellipse at top, #315b3d 0%, #193b29 55%, #14271c 100%);
-  color: #f3e5bd;
-  overflow: hidden;
 }
 
 .cover-heading::before {
@@ -104,13 +104,12 @@ html, body {
   );
 }
 
-.cover-heading .eyebrow {
+.eyebrow {
   font-family: Arial, sans-serif;
   font-size: 9px;
   letter-spacing: 3px;
   color: #d5bc7b;
   margin-bottom: 9px;
-  text-transform: uppercase;
 }
 
 .cover-heading h1 {
@@ -124,7 +123,7 @@ html, body {
   text-shadow: 0 2px 8px #0008;
 }
 
-.cover-heading .ornament {
+.ornament {
   width: 105px;
   height: 1px;
   margin: 11px auto;
@@ -136,7 +135,7 @@ html, body {
   );
 }
 
-.cover-heading .subtitle {
+.subtitle {
   font-family: Arial, sans-serif;
   font-size: 10px;
   line-height: 1.6;
@@ -144,13 +143,13 @@ html, body {
   color: #e2d3aa;
 }
 
-.cover-heading .subtitle strong {
+.subtitle strong {
   color: #f4e5b9;
   letter-spacing: 1.5px;
 }
 
 /* GAMBAR HALAMAN PERTAMA */
-.page.first-page img {
+.first-page img {
   flex: 1;
   min-height: 0;
   height: auto;
@@ -207,22 +206,17 @@ html, body {
   z-index: 8;
 }
 
-.nav button,
-.music,
-.start {
+.nav button {
   pointer-events: auto;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
   border: 1px solid rgba(220,195,130,.35);
   cursor: pointer;
   color: #f5e8c5;
   background: rgba(20,45,29,.78);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-}
-
-.nav button {
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
   font-size: 21px;
   display: flex;
   align-items: center;
@@ -232,18 +226,6 @@ html, body {
 
 .nav button:disabled {
   opacity: .15;
-}
-
-.music {
-  position: absolute;
-  right: 13px;
-  top: 13px;
-  z-index: 10;
-  border-radius: 30px;
-  padding: 9px 13px;
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  box-shadow: 0 3px 12px #0003;
 }
 
 /* INDIKATOR HALAMAN */
@@ -265,6 +247,7 @@ html, body {
   background: rgba(255,255,255,.4);
   border: 0;
   padding: 0;
+  cursor: pointer;
 }
 
 .dot.active {
@@ -274,7 +257,7 @@ html, body {
   box-shadow: 0 0 8px #e5cc8d88;
 }
 
-/* HALAMAN PEMBUKA */
+/* TOMBOL PEMBUKA */
 .start-screen {
   position: absolute;
   inset: 0;
@@ -293,9 +276,19 @@ html, body {
   font-size: 14px;
   letter-spacing: .8px;
   color: #f6e9c7;
+  background: rgba(20,45,29,.85);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   box-shadow: 0 5px 25px #0005;
+  cursor: pointer;
+  font-family: Georgia, serif;
 }
 
+.start:active {
+  transform: scale(.97);
+}
+
+/* PETUNJUK */
 .hint {
   position: absolute;
   bottom: 44px;
@@ -332,7 +325,9 @@ html, body {
 
   <header class="cover-heading">
 
-    <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    <div class="eyebrow">
+      بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+    </div>
 
     <h1>
       Undangan VIP<br>
@@ -370,28 +365,42 @@ html, body {
 <!-- EFEK KILAP -->
 <div class="gloss"></div>
 
-<!-- NAVIGASI ATAS DAN BAWAH -->
+<!-- NAVIGASI -->
 <div class="nav">
-  <button id="prev" aria-label="Halaman sebelumnya">↑</button>
-  <button id="next" aria-label="Halaman berikutnya">↓</button>
-</div>
 
-<button class="music" id="musicBtn">♫ Musik: OFF</button>
+  <button id="prev" aria-label="Halaman sebelumnya">
+    ↑
+  </button>
+
+  <button id="next" aria-label="Halaman berikutnya">
+    ↓
+  </button>
+
+</div>
 
 <!-- INDIKATOR -->
 <div class="dots" id="dots">
+
   <button class="dot active" aria-label="Halaman 1"></button>
   <button class="dot" aria-label="Halaman 2"></button>
   <button class="dot" aria-label="Halaman 3"></button>
+
 </div>
 
-<div class="hint">Geser ke atas atau bawah untuk berpindah halaman</div>
+<div class="hint">
+  Geser ke atas atau bawah untuk berpindah halaman
+</div>
 
 <!-- PEMBUKA -->
 <div class="start-screen" id="startScreen">
-  <button class="start" id="openBtn">✦ Buka Undangan ✦</button>
+
+  <button class="start" id="openBtn">
+    ✦ Buka Undangan ✦
+  </button>
+
 </div>
 
+<!-- MUSIK OTOMATIS -->
 <audio id="audio" src="musik.mp3" loop preload="none"></audio>
 
 </main>
@@ -408,71 +417,57 @@ const next = document.getElementById('next');
 const dots = [...document.querySelectorAll('.dot')];
 
 const audio = document.getElementById('audio');
-const musicBtn = document.getElementById('musicBtn');
 const startScreen = document.getElementById('startScreen');
+const openBtn = document.getElementById('openBtn');
 
 let page = 0;
 let musicOn = false;
+
 let startX = 0;
 let startY = 0;
 
 const totalPages = 3;
 
-/* PINDAH HALAMAN VERTIKAL */
+/* PINDAH HALAMAN */
 function show(n) {
 
   page = Math.max(0, Math.min(totalPages - 1, n));
 
-  track.style.transform = `translateY(-${page * 100}%)`;
+  track.style.transform =
+    `translateY(-${page * 100}%)`;
 
-  dots.forEach((d, i) => {
-    d.classList.toggle('active', i === page);
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === page);
   });
 
   prev.disabled = page === 0;
   next.disabled = page === totalPages - 1;
+
 }
 
+/* TOMBOL NAVIGASI */
 prev.onclick = () => show(page - 1);
 next.onclick = () => show(page + 1);
 
-dots.forEach((d, i) => {
-  d.onclick = () => show(i);
+/* INDIKATOR HALAMAN */
+dots.forEach((dot, i) => {
+  dot.onclick = () => show(i);
 });
 
-/* MUSIK */
-function toggleMusic() {
-
-  if (musicOn) {
-
-    audio.pause();
-    musicOn = false;
-    musicBtn.textContent = '♫ Musik: OFF';
-
-  } else {
-
-    audio.play().then(() => {
-
-      musicOn = true;
-      musicBtn.textContent = '♫ Musik: ON';
-
-    }).catch(() => {
-
-      musicBtn.textContent = '♫ Musik tidak tersedia';
-
-    });
-
-  }
-}
-
-musicBtn.onclick = toggleMusic;
-
-/* BUKA UNDANGAN */
-document.getElementById('openBtn').onclick = () => {
+/* BUKA UNDANGAN + MUSIK OTOMATIS */
+openBtn.onclick = () => {
 
   startScreen.style.display = 'none';
 
-  toggleMusic();
+  audio.play().then(() => {
+
+    musicOn = true;
+
+  }).catch(error => {
+
+    console.log('Musik gagal diputar:', error);
+
+  });
 
 };
 
@@ -504,8 +499,10 @@ viewer.addEventListener('touchend', e => {
 viewer.addEventListener('pointerdown', e => {
 
   if (e.pointerType === 'mouse') {
+
     startX = e.clientX;
     startY = e.clientY;
+
   }
 
 });
@@ -530,7 +527,7 @@ viewer.addEventListener('pointerup', e => {
 
 });
 
-/* MULAI */
+/* MULAI DARI HALAMAN PERTAMA */
 show(0);
 
 </script>
