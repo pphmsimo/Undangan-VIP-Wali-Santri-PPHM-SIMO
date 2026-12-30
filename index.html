@@ -1,75 +1,539 @@
+
 <!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<meta name="theme-color" content="#244b32">
-<title>Undangan VIP Haflah Akhirussanah | Wali Santri Pon Pes Hidayatul Mubtadi'ien | Simo</title>
+<meta name="theme-color" content="#14271c">
+
+<title>Undangan VIP Haflah Akhirussanah | PPHM Simo</title>
+
 <style>
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#14271c;font-family:Arial,sans-serif}
-.app{height:100%;width:100%;display:flex;align-items:center;justify-content:center;position:relative}
-.viewer{height:100%;width:100%;max-width:620px;position:relative;overflow:hidden;background:#14271c;touch-action:pan-y}
-.track{height:100%;display:flex;transition:transform .42s ease;will-change:transform}
-.page{flex:0 0 100%;height:100%;display:flex;align-items:center;justify-content:center;background:#14271c}
-.page img{width:100%;height:100%;object-fit:contain;display:block}
-.nav{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 10px;pointer-events:none}
-.nav button,.music,.start{pointer-events:auto;border:0;cursor:pointer;color:white;background:rgba(20,45,29,.72);backdrop-filter:blur(6px)}
-.nav button{width:40px;height:40px;border-radius:50%;font-size:24px}
-.nav button:disabled{opacity:.18}
-.dots{position:absolute;bottom:18px;left:0;right:0;display:flex;justify-content:center;gap:8px}
-.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.55);border:0;padding:0}
-.dot.active{width:22px;border-radius:8px;background:#fff}
-.music{position:absolute;right:14px;top:14px;border-radius:30px;padding:10px 14px;font-size:13px}
-.start-screen{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(13,34,22,.5);padding:24px}
-.start{border:1px solid rgba(255,255,255,.7);border-radius:30px;padding:14px 25px;font-size:15px;letter-spacing:.3px}
-.hint{position:absolute;bottom:48px;left:0;right:0;text-align:center;color:white;font-size:11px;text-shadow:0 1px 4px #000;pointer-events:none}
-@media(min-width:621px){.viewer{height:min(100vh,900px);box-shadow:0 0 40px #0008}.page img{object-fit:contain}}
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #14271c;
+  font-family: Georgia, 'Times New Roman', serif;
+}
+
+.app {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.viewer {
+  height: 100%;
+  width: 100%;
+  max-width: 620px;
+  position: relative;
+  overflow: hidden;
+  background: #14271c;
+  touch-action: pan-x;
+}
+
+/* GESER VERTIKAL */
+.track {
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  transition: transform .65s cubic-bezier(.22,.75,.25,1);
+  will-change: transform;
+}
+
+.page {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  background: #14271c;
+}
+
+/* GAMBAR UNDANGAN */
+.page img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  border: none;
+}
+
+/* KOP HALAMAN PERTAMA */
+.cover-heading {
+  flex: 0 0 auto;
+  width: 100%;
+  padding: 55px 22px 17px;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(ellipse at top, #315b3d 0%, #193b29 55%, #14271c 100%);
+  color: #f3e5bd;
+  overflow: hidden;
+}
+
+.cover-heading::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #c9a85c,
+    #f6e5b0,
+    #c9a85c,
+    transparent
+  );
+}
+
+.cover-heading .eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: #d5bc7b;
+  margin-bottom: 9px;
+  text-transform: uppercase;
+}
+
+.cover-heading h1 {
+  margin: 0;
+  font-size: clamp(17px, 4.5vw, 23px);
+  line-height: 1.45;
+  font-weight: bold;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #f5e8c5;
+  text-shadow: 0 2px 8px #0008;
+}
+
+.cover-heading .ornament {
+  width: 105px;
+  height: 1px;
+  margin: 11px auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #d5b46a,
+    transparent
+  );
+}
+
+.cover-heading .subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  line-height: 1.6;
+  letter-spacing: 1.1px;
+  color: #e2d3aa;
+}
+
+.cover-heading .subtitle strong {
+  color: #f4e5b9;
+  letter-spacing: 1.5px;
+}
+
+/* GAMBAR HALAMAN PERTAMA */
+.page.first-page img {
+  flex: 1;
+  min-height: 0;
+  height: auto;
+  object-fit: contain;
+}
+
+/* EFEK GLOSSY */
+.gloss {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.gloss::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 55%;
+  height: 300%;
+  transform: rotate(25deg);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255,255,255,.025),
+    rgba(255,255,255,.11),
+    rgba(255,255,255,.025),
+    transparent
+  );
+  animation: shine 8s ease-in-out infinite;
+}
+
+@keyframes shine {
+  0%, 55% {
+    left: -100%;
+  }
+  100% {
+    left: 180%;
+  }
+}
+
+/* NAVIGASI */
+.nav {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  pointer-events: none;
+  z-index: 8;
+}
+
+.nav button,
+.music,
+.start {
+  pointer-events: auto;
+  border: 1px solid rgba(220,195,130,.35);
+  cursor: pointer;
+  color: #f5e8c5;
+  background: rgba(20,45,29,.78);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.nav button {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  font-size: 21px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 12px #0003;
+}
+
+.nav button:disabled {
+  opacity: .15;
+}
+
+.music {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+  z-index: 10;
+  border-radius: 30px;
+  padding: 9px 13px;
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  box-shadow: 0 3px 12px #0003;
+}
+
+/* INDIKATOR HALAMAN */
+.dots {
+  position: absolute;
+  bottom: 17px;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  z-index: 9;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.4);
+  border: 0;
+  padding: 0;
+}
+
+.dot.active {
+  width: 22px;
+  border-radius: 8px;
+  background: #e5cc8d;
+  box-shadow: 0 0 8px #e5cc8d88;
+}
+
+/* HALAMAN PEMBUKA */
+.start-screen {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13,34,22,.62);
+  padding: 24px;
+  z-index: 20;
+}
+
+.start {
+  border: 1px solid #d5bd7e;
+  border-radius: 30px;
+  padding: 15px 28px;
+  font-size: 14px;
+  letter-spacing: .8px;
+  color: #f6e9c7;
+  box-shadow: 0 5px 25px #0005;
+}
+
+.hint {
+  position: absolute;
+  bottom: 44px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: white;
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  text-shadow: 0 1px 4px #000;
+  pointer-events: none;
+  z-index: 7;
+}
+
+@media(min-width:621px) {
+  .viewer {
+    height: min(100vh,900px);
+    box-shadow: 0 0 40px #0008;
+  }
+}
 </style>
 </head>
+
 <body>
+
 <div class="app">
- <main class="viewer" id="viewer" aria-label="Undangan digital">
-  <div class="track" id="track">
-   <section class="page"><img src="halaman-1.jpg" alt="Halaman 1 undangan"></section>
-   <section class="page"><img src="halaman-2.jpg" alt="Halaman 2 undangan"></section>
-   <section class="page"><img src="halaman-3.jpg" alt="Halaman 3 undangan"></section>
-  </div>
-  <div class="nav">
-   <button id="prev" aria-label="Halaman sebelumnya">‹</button>
-   <button id="next" aria-label="Halaman berikutnya">›</button>
-  </div>
-  <button class="music" id="musicBtn">♫ Musik: OFF</button>
-  <div class="dots" id="dots">
-   <button class="dot active" aria-label="Halaman 1"></button>
-   <button class="dot" aria-label="Halaman 2"></button>
-   <button class="dot" aria-label="Halaman 3"></button>
-  </div>
-  <div class="hint">Geser ke kiri atau kanan untuk berpindah halaman</div>
-  <div class="start-screen" id="startScreen"><button class="start" id="openBtn">Buka Undangan</button></div>
-  <audio id="audio" src="musik.mp3" loop preload="none"></audio>
- </main>
+
+<main class="viewer" id="viewer" aria-label="Undangan digital">
+
+<div class="track" id="track">
+
+<!-- HALAMAN 1 -->
+<section class="page first-page">
+
+  <header class="cover-heading">
+
+    <div class="eyebrow">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+
+    <h1>
+      Undangan VIP<br>
+      Haflah Akhirussanah<br>
+      dan Khotmil Qur'an<br>
+      Ke XXVII
+    </h1>
+
+    <div class="ornament"></div>
+
+    <div class="subtitle">
+      Khusus Wali Santri Pon Pes<br>
+      <strong>HIDAYATUL MUBTADI'IEN</strong><br>
+      Simo
+    </div>
+
+  </header>
+
+  <img src="halaman-1.jpg" alt="Halaman pertama undangan">
+
+</section>
+
+<!-- HALAMAN 2 -->
+<section class="page">
+  <img src="halaman-2.jpg" alt="Halaman kedua undangan">
+</section>
+
+<!-- HALAMAN 3 -->
+<section class="page">
+  <img src="halaman-3.jpg" alt="Halaman ketiga undangan">
+</section>
+
 </div>
+
+<!-- EFEK KILAP -->
+<div class="gloss"></div>
+
+<!-- NAVIGASI ATAS DAN BAWAH -->
+<div class="nav">
+  <button id="prev" aria-label="Halaman sebelumnya">↑</button>
+  <button id="next" aria-label="Halaman berikutnya">↓</button>
+</div>
+
+<button class="music" id="musicBtn">♫ Musik: OFF</button>
+
+<!-- INDIKATOR -->
+<div class="dots" id="dots">
+  <button class="dot active" aria-label="Halaman 1"></button>
+  <button class="dot" aria-label="Halaman 2"></button>
+  <button class="dot" aria-label="Halaman 3"></button>
+</div>
+
+<div class="hint">Geser ke atas atau bawah untuk berpindah halaman</div>
+
+<!-- PEMBUKA -->
+<div class="start-screen" id="startScreen">
+  <button class="start" id="openBtn">✦ Buka Undangan ✦</button>
+</div>
+
+<audio id="audio" src="musik.mp3" loop preload="none"></audio>
+
+</main>
+</div>
+
 <script>
-const track=document.getElementById('track'), viewer=document.getElementById('viewer');
-const prev=document.getElementById('prev'), next=document.getElementById('next');
-const dots=[...document.querySelectorAll('.dot')], audio=document.getElementById('audio');
-const musicBtn=document.getElementById('musicBtn'), startScreen=document.getElementById('startScreen');
-let page=0, musicOn=false, startX=0, startY=0;
-function show(n){page=Math.max(0,Math.min(2,n));track.style.transform=`translateX(-${page*100}%)`;
- dots.forEach((d,i)=>d.classList.toggle('active',i===page));prev.disabled=page===0;next.disabled=page===2;}
-prev.onclick=()=>show(page-1);next.onclick=()=>show(page+1);
-dots.forEach((d,i)=>d.onclick=()=>show(i));
-function toggleMusic(){if(musicOn){audio.pause();musicOn=false;musicBtn.textContent='♫ Musik: OFF';}
- else{audio.play().then(()=>{musicOn=true;musicBtn.textContent='♫ Musik: ON';}).catch(()=>{musicBtn.textContent='♫ Musik tidak tersedia';});}}
-musicBtn.onclick=toggleMusic;
-document.getElementById('openBtn').onclick=()=>{startScreen.style.display='none';toggleMusic();};
-viewer.addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY;},{passive:true});
-viewer.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;
- if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)){show(page+(dx<0?1:-1));}},{passive:true});
-viewer.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')startX=e.clientX;});
-viewer.addEventListener('pointerup',e=>{if(e.pointerType==='mouse'){const dx=e.clientX-startX;if(Math.abs(dx)>60)show(page+(dx<0?1:-1));}});
+
+const track = document.getElementById('track');
+const viewer = document.getElementById('viewer');
+
+const prev = document.getElementById('prev');
+const next = document.getElementById('next');
+
+const dots = [...document.querySelectorAll('.dot')];
+
+const audio = document.getElementById('audio');
+const musicBtn = document.getElementById('musicBtn');
+const startScreen = document.getElementById('startScreen');
+
+let page = 0;
+let musicOn = false;
+let startX = 0;
+let startY = 0;
+
+const totalPages = 3;
+
+/* PINDAH HALAMAN VERTIKAL */
+function show(n) {
+
+  page = Math.max(0, Math.min(totalPages - 1, n));
+
+  track.style.transform = `translateY(-${page * 100}%)`;
+
+  dots.forEach((d, i) => {
+    d.classList.toggle('active', i === page);
+  });
+
+  prev.disabled = page === 0;
+  next.disabled = page === totalPages - 1;
+}
+
+prev.onclick = () => show(page - 1);
+next.onclick = () => show(page + 1);
+
+dots.forEach((d, i) => {
+  d.onclick = () => show(i);
+});
+
+/* MUSIK */
+function toggleMusic() {
+
+  if (musicOn) {
+
+    audio.pause();
+    musicOn = false;
+    musicBtn.textContent = '♫ Musik: OFF';
+
+  } else {
+
+    audio.play().then(() => {
+
+      musicOn = true;
+      musicBtn.textContent = '♫ Musik: ON';
+
+    }).catch(() => {
+
+      musicBtn.textContent = '♫ Musik tidak tersedia';
+
+    });
+
+  }
+}
+
+musicBtn.onclick = toggleMusic;
+
+/* BUKA UNDANGAN */
+document.getElementById('openBtn').onclick = () => {
+
+  startScreen.style.display = 'none';
+
+  toggleMusic();
+
+};
+
+/* GESER LAYAR HP */
+viewer.addEventListener('touchstart', e => {
+
+  startX = e.changedTouches[0].clientX;
+  startY = e.changedTouches[0].clientY;
+
+}, { passive: true });
+
+viewer.addEventListener('touchend', e => {
+
+  const dx = e.changedTouches[0].clientX - startX;
+  const dy = e.changedTouches[0].clientY - startY;
+
+  if (
+    Math.abs(dy) > 45 &&
+    Math.abs(dy) > Math.abs(dx)
+  ) {
+
+    show(page + (dy < 0 ? 1 : -1));
+
+  }
+
+}, { passive: true });
+
+/* GESER MOUSE / DESKTOP */
+viewer.addEventListener('pointerdown', e => {
+
+  if (e.pointerType === 'mouse') {
+    startX = e.clientX;
+    startY = e.clientY;
+  }
+
+});
+
+viewer.addEventListener('pointerup', e => {
+
+  if (e.pointerType === 'mouse') {
+
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+
+    if (
+      Math.abs(dy) > 45 &&
+      Math.abs(dy) > Math.abs(dx)
+    ) {
+
+      show(page + (dy < 0 ? 1 : -1));
+
+    }
+
+  }
+
+});
+
+/* MULAI */
 show(0);
+
 </script>
+
 </body>
 </html>
