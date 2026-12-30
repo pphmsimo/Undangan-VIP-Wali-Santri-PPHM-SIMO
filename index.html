@@ -3,63 +3,78 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="theme-color" content="#14271c">
 
-<title>Undangan VIP Haflah Akhirussanah | PPHM Simo</title>
+<title>Undangan VIP | Haflah Akhirussanah PPHM Simo</title>
 
 <style>
 * {
   box-sizing: border-box;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
+html, body {
   margin: 0;
   padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   background: #14271c;
   font-family: Georgia, 'Times New Roman', serif;
 }
 
-/* AREA UNDANGAN */
+.app {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+}
+
 .viewer {
-  position: relative;
   width: 100%;
   max-width: 620px;
-  min-height: 100vh;
-  margin: auto;
+  height: 100%;
+  position: relative;
+  overflow-x: hidden;
+  overflow-y: auto;
   background: #14271c;
-  overflow: hidden;
-  box-shadow: 0 0 35px rgba(0,0,0,.3);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.viewer::-webkit-scrollbar {
+  display: none;
 }
 
 /* KOP UNDANGAN */
 .cover-heading {
   width: 100%;
-  padding: 42px 20px 27px;
+  padding: 48px 20px 25px;
   text-align: center;
-  color: #f5e8c5;
+  position: relative;
+  overflow: hidden;
+  color: #f3e5bd;
+
   background:
     radial-gradient(
       ellipse at top,
-      #315b3d 0%,
-      #193b29 55%,
+      #396849 0%,
+      #234b32 45%,
       #14271c 100%
     );
-  position: relative;
-  overflow: hidden;
 }
 
-.cover-heading::before,
-.cover-heading::after {
+/* GARIS EMAS ATAS */
+.cover-heading::before {
   content: "";
   position: absolute;
-  left: 9%;
-  right: 9%;
+  top: 0;
+  left: 8%;
+  right: 8%;
   height: 1px;
+
   background: linear-gradient(
     90deg,
     transparent,
@@ -70,67 +85,146 @@ body {
   );
 }
 
-.cover-heading::before {
-  top: 12px;
+.cover-heading .bismillah {
+  font-size: 13px;
+  color: #d9c58e;
+  margin-bottom: 17px;
+  letter-spacing: 1px;
 }
 
-.cover-heading::after {
-  bottom: 10px;
-}
-
-.eyebrow {
-  font-family: Arial, sans-serif;
-  font-size: 11px;
+.cover-heading .vip {
+  font-family: Georgia, serif;
+  font-size: 16px;
+  font-weight: bold;
   letter-spacing: 3px;
-  color: #d5bc7b;
-  margin-bottom: 13px;
+  color: #f3dfaa;
+  margin-bottom: 10px;
+  text-transform: uppercase;
 }
 
 .cover-heading h1 {
-  margin: 0;
-  font-size: clamp(19px, 5vw, 27px);
-  line-height: 1.45;
+  margin: 0 auto;
+  max-width: 480px;
+  font-size: clamp(17px, 4.6vw, 24px);
+  line-height: 1.5;
   font-weight: bold;
   letter-spacing: .5px;
-  color: #f5e8c5;
-  text-shadow: 0 2px 8px rgba(0,0,0,.5);
+  color: #f7eac7;
+  text-transform: uppercase;
+  text-shadow: 0 2px 8px #0008;
 }
 
-.ornament {
-  width: 125px;
+.gold-line {
+  width: 115px;
   height: 1px;
-  margin: 17px auto;
+  margin: 18px auto;
   background: linear-gradient(
     90deg,
     transparent,
+    #d5b46a,
+    #f5e5b8,
     #d5b46a,
     transparent
   );
 }
 
-.institution {
+/* IDENTITAS PONDOK */
+.school-name {
   font-family: Arial, sans-serif;
   font-size: 12px;
+  line-height: 1.8;
   letter-spacing: 1.3px;
-  line-height: 1.7;
-  color: #e2d3aa;
+  color: #e9dbb5;
 }
 
-.institution strong {
+.school-name strong {
   display: block;
   font-family: Georgia, serif;
-  font-size: clamp(17px, 4.5vw, 21px);
-  letter-spacing: 1px;
-  color: #f5e8c5;
-  margin: 3px 0;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  color: #f5e5bc;
+  margin: 2px 0;
 }
 
-/* GAMBAR MENYATU */
+.school-name span {
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+/* BINGKAI VIP */
+.vip-frame {
+  position: relative;
+  width: min(100%, 390px);
+  margin: 23px auto 0;
+  padding: 15px 12px 14px;
+
+  border: 1px solid #c9a85c;
+  outline: 1px solid rgba(201,168,92,.35);
+  outline-offset: 4px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255,255,255,.07),
+    rgba(255,255,255,.015),
+    rgba(255,255,255,.07)
+  );
+
+  box-shadow:
+    inset 0 0 18px rgba(255,255,255,.035),
+    0 5px 18px rgba(0,0,0,.15);
+}
+
+.vip-frame::before,
+.vip-frame::after {
+  content: "✦";
+  position: absolute;
+  color: #e4ca8b;
+  font-size: 13px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.vip-frame::before {
+  left: 9px;
+}
+
+.vip-frame::after {
+  right: 9px;
+}
+
+.vip-frame .special {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  color: #f6dfaa;
+  margin-bottom: 8px;
+}
+
+.vip-frame .pesantren {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  color: #e6d8b5;
+  line-height: 1.7;
+  letter-spacing: .7px;
+}
+
+.vip-frame .pesantren strong {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #f7e9c6;
+  margin-top: 2px;
+}
+
+/* FOTO UNDANGAN MENYAMBUNG */
 .invitation-images {
   width: 100%;
   margin: 0;
   padding: 0;
   line-height: 0;
+  background: #14271c;
 }
 
 .invitation-images img {
@@ -142,101 +236,103 @@ body {
   padding: 0;
   border: 0;
   object-fit: contain;
+  vertical-align: bottom;
 }
 
-/* EFEK GLOSSY DI SELURUH UNDANGAN */
+/* EFEK GLOSSY MENYELURUH */
 .gloss {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  width: 100%;
+  max-width: 620px;
+  left: 50%;
+  transform: translateX(-50%);
   z-index: 5;
   pointer-events: none;
   overflow: hidden;
 }
 
+/* SAPUAN KILAP TANPA PUTUS */
 .gloss::after {
   content: "";
   position: absolute;
-  top: 0;
-  left: -150%;
-  width: 75%;
-  height: 100%;
+
+  top: -100%;
+  left: -160%;
+
+  width: 85%;
+  height: 300%;
+
+  transform: rotate(24deg);
+
   background: linear-gradient(
-    110deg,
-    transparent 15%,
-    rgba(255,255,255,.025) 35%,
-    rgba(255,255,255,.13) 48%,
-    rgba(255,255,255,.035) 58%,
-    transparent 80%
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,.015) 20%,
+    rgba(255,255,255,.07) 42%,
+    rgba(255,255,255,.19) 50%,
+    rgba(255,255,255,.07) 58%,
+    rgba(255,255,255,.015) 80%,
+    transparent 100%
   );
-  transform: skewX(-18deg);
-  animation: glossy 9s ease-in-out infinite;
+
+  animation: fullShine 7s ease-in-out infinite;
 }
 
-@keyframes glossy {
-  0%, 45% {
-    left: -150%;
+@keyframes fullShine {
+
+  0% {
+    left: -160%;
   }
+
   100% {
     left: 180%;
   }
+
 }
 
-/* TOMBOL BUKA UNDANGAN */
-.start-screen {
-  position: fixed;
-  inset: 0;
-  z-index: 20;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 25px;
-  background: rgba(13,34,22,.82);
-  backdrop-filter: blur(5px);
-}
-
-.start {
-  border: 1px solid #d5bd7e;
-  border-radius: 40px;
-  padding: 16px 32px;
-  color: #f6e9c7;
-  background: linear-gradient(135deg,#315b3d,#14271c);
-  font-family: Georgia, serif;
-  font-size: 15px;
-  letter-spacing: .7px;
-  box-shadow: 0 5px 25px rgba(0,0,0,.35);
-  cursor: pointer;
-}
-
-.start:active {
-  transform: scale(.97);
-}
-
-/* PANAH SCROLL */
+/* PANAH PENUNJUK DI POJOK BAWAH */
 .scroll-arrow {
   position: fixed;
+  bottom: 22px;
+
+  right: max(18px, calc((100vw - 620px) / 2 + 18px));
+
   z-index: 10;
-  right: max(18px, calc((100vw - 620px)/2 + 18px));
-  bottom: 20px;
-  width: 43px;
-  height: 43px;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 50%;
+  border: 1px solid rgba(226,198,133,.8);
+
+  color: #f5e5bd;
+
+  background: rgba(20,45,29,.78);
+
+  backdrop-filter: blur(9px);
+  -webkit-backdrop-filter: blur(9px);
+
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 50%;
-  border: 1px solid rgba(224,199,137,.65);
-  background: rgba(20,45,29,.78);
-  color: #f5e8c5;
-  font-size: 23px;
+
+  font-size: 22px;
+
   cursor: pointer;
-  backdrop-filter: blur(8px);
-  box-shadow: 0 3px 15px rgba(0,0,0,.3);
+
+  box-shadow:
+    0 3px 15px rgba(0,0,0,.25),
+    inset 0 0 10px rgba(255,255,255,.05);
+
   animation: arrowMove 1.5s ease-in-out infinite;
 }
 
 @keyframes arrowMove {
-  0%,100% {
+  0%, 100% {
     transform: translateY(0);
   }
+
   50% {
     transform: translateY(5px);
   }
@@ -246,66 +342,140 @@ body {
   display: none;
 }
 
+/* LAYAR PEMBUKA */
+.start-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(13,34,22,.72);
+  padding: 24px;
+}
+
+.start {
+  border: 1px solid #d5bd7e;
+  border-radius: 40px;
+
+  padding: 16px 30px;
+
+  font-family: Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+
+  color: #f6e9c7;
+
+  background: linear-gradient(
+    135deg,
+    #315c3d,
+    #14271c
+  );
+
+  box-shadow:
+    0 5px 25px #0005,
+    inset 0 1px 10px rgba(255,255,255,.12);
+
+  cursor: pointer;
+}
+
+.start:active {
+  transform: scale(.97);
+}
+
+@media (min-width:621px) {
+  .viewer {
+    box-shadow: 0 0 40px #0008;
+  }
+}
 </style>
 </head>
 
 <body>
 
+<div class="app">
+
 <main class="viewer" id="viewer">
 
-  <!-- KOP UNDANGAN -->
-  <header class="cover-heading">
+<!-- KOP UNDANGAN -->
+<header class="cover-heading">
 
-    <div class="eyebrow">
-      بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
-    </div>
+  <div class="bismillah">
+    بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
+  </div>
 
-    <h1>
-      Undangan VIP<br>
-      HAFLAH AKHIRUSSANAH<br>
-      & KHOTMIL QUR'AN KE-XXVII
-    </h1>
+  <div class="vip">
+    Undangan VIP
+  </div>
 
-    <div class="ornament"></div>
+  <h1>
+    HAFLAH AKHIRUSSANAH<br>
+    & KHOTMIL QUR'AN KE-XXVII
+  </h1>
 
-    <div class="institution">
-      Pon Pes - Madrasah - TPQ
+  <div class="gold-line"></div>
 
-      <strong>
-        HIDAYATUL MUBTADI'IEN
-      </strong>
+  <div class="school-name">
 
+    Pon Pes - Madrasah - TPQ
+
+    <strong>
+      HIDAYATUL MUBTADI'IEN
+    </strong>
+
+    <span>
       Simo - Kedungwaru - Tulungagung
-    </div>
-
-  </header>
-
-  <!-- TIGA FOTO MENYATU -->
-  <div class="invitation-images">
-
-    <img
-      src="halaman-1.jpg"
-      alt="Undangan VIP halaman pertama"
-    >
-
-    <img
-      src="halaman-2.jpg"
-      alt="Undangan VIP halaman kedua"
-    >
-
-    <img
-      src="halaman-3.jpg"
-      alt="Undangan VIP halaman ketiga"
-    >
+    </span>
 
   </div>
 
-  <!-- KILAU DI ATAS KOP DAN SELURUH FOTO -->
-  <div class="gloss"></div>
+  <!-- BINGKAI KHUSUS WALI SANTRI -->
+  <div class="vip-frame">
+
+    <div class="special">
+      KHUSUS WALI SANTRI
+    </div>
+
+    <div class="pesantren">
+      Pondok Pesantren
+
+      <strong>
+        HIDAYATUL MUBTADI'IEN SIMO
+      </strong>
+    </div>
+
+  </div>
+
+</header>
+
+<!-- TIGA FOTO DISAMBUNG MENJADI SATU -->
+<div class="invitation-images">
+
+  <img
+    src="halaman-1.jpg"
+    alt="Bagian pertama undangan"
+  >
+
+  <img
+    src="halaman-2.jpg"
+    alt="Bagian kedua undangan"
+  >
+
+  <img
+    src="halaman-3.jpg"
+    alt="Bagian ketiga undangan"
+  >
+
+</div>
 
 </main>
 
-<!-- PANAH PENUNJUK SCROLL -->
+<!-- EFEK KILAP DI ATAS SELURUH TAMPILAN -->
+<div class="gloss"></div>
+
+<!-- PANAH PENUNJUK -->
 <button
   class="scroll-arrow"
   id="scrollArrow"
@@ -314,7 +484,7 @@ body {
   ↓
 </button>
 
-<!-- LAYAR PEMBUKA -->
+<!-- PEMBUKA UNDANGAN -->
 <div class="start-screen" id="startScreen">
 
   <button class="start" id="openBtn">
@@ -331,50 +501,57 @@ body {
   preload="none"
 ></audio>
 
+</div>
+
 <script>
 
-/* BUKA UNDANGAN DAN PUTAR MUSIK */
-const startScreen = document.getElementById('startScreen');
-const openBtn = document.getElementById('openBtn');
+/* ELEMEN */
+const viewer = document.getElementById('viewer');
 const audio = document.getElementById('audio');
 
-openBtn.addEventListener('click', () => {
+const openBtn = document.getElementById('openBtn');
+const startScreen = document.getElementById('startScreen');
+
+const scrollArrow = document.getElementById('scrollArrow');
+
+/* BUKA UNDANGAN DAN PUTAR MUSIK */
+openBtn.onclick = () => {
 
   startScreen.style.display = 'none';
 
   audio.play().catch(error => {
-    console.log('Musik tidak dapat diputar:', error);
+    console.log('Musik gagal diputar:', error);
   });
 
-});
+};
 
 /* PANAH SCROLL */
-const scrollArrow = document.getElementById('scrollArrow');
+scrollArrow.onclick = () => {
 
-scrollArrow.addEventListener('click', () => {
-
-  window.scrollBy({
-    top: window.innerHeight * 0.8,
+  viewer.scrollBy({
+    top: viewer.clientHeight * 0.8,
     behavior: 'smooth'
   });
 
-});
+};
 
-/* SEMBUNYIKAN PANAH KETIKA SAMPAI BAWAH */
-function checkScroll() {
+/* SEMBUNYIKAN PANAH SAAT SAMPAI BAWAH */
+function updateArrow() {
 
   const atBottom =
-    window.innerHeight + window.scrollY >=
-    document.documentElement.scrollHeight - 30;
+    viewer.scrollTop + viewer.clientHeight >=
+    viewer.scrollHeight - 10;
 
   scrollArrow.classList.toggle('hidden', atBottom);
 
 }
 
-window.addEventListener('scroll', checkScroll);
-window.addEventListener('resize', checkScroll);
+viewer.addEventListener('scroll', updateArrow);
 
-checkScroll();
+window.addEventListener('resize', updateArrow);
+
+/* PERIKSA POSISI AWAL */
+updateArrow();
 
 </script>
 
