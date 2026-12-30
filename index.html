@@ -17,74 +17,49 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
-  height: 100%;
-  overflow: hidden;
+  min-height: 100%;
   background: #14271c;
   font-family: Georgia, 'Times New Roman', serif;
 }
 
-.app {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
+body {
+  overflow: hidden;
 }
 
 .viewer {
   width: 100%;
-  height: 100%;
+  height: 100dvh;
   max-width: 620px;
+  margin: auto;
   position: relative;
-  overflow: hidden;
+  overflow-y: auto;
+  overflow-x: hidden;
   background: #14271c;
-  touch-action: pan-x;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 
-/* GESER VERTIKAL */
-.track {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  transition: transform .65s cubic-bezier(.22,.75,.25,1);
-  will-change: transform;
+.viewer::-webkit-scrollbar {
+  display: none;
 }
 
-.page {
-  flex: 0 0 100%;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow: hidden;
-  background: #14271c;
-  border: none;
-}
-
-.page img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  display: block;
-  border: none;
-}
-
-/* KOP UNDANGAN VIP */
+/* KOP UNDANGAN */
 .cover-heading {
-  flex: 0 0 auto;
   width: 100%;
-  padding: 55px 22px 17px;
+  padding: 48px 20px 22px;
   text-align: center;
   position: relative;
   overflow: hidden;
   color: #f3e5bd;
+
   background:
-    radial-gradient(ellipse at top, #315b3d 0%, #193b29 55%, #14271c 100%);
+    radial-gradient(
+      ellipse at top,
+      #315b3d 0%,
+      #193b29 55%,
+      #14271c 100%
+    );
 }
 
 .cover-heading::before {
@@ -94,6 +69,7 @@ html, body {
   left: 10%;
   right: 10%;
   height: 1px;
+
   background: linear-gradient(
     90deg,
     transparent,
@@ -106,10 +82,10 @@ html, body {
 
 .eyebrow {
   font-family: Arial, sans-serif;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 3px;
   color: #d5bc7b;
-  margin-bottom: 9px;
+  margin-bottom: 12px;
 }
 
 .cover-heading h1 {
@@ -124,9 +100,10 @@ html, body {
 }
 
 .ornament {
-  width: 105px;
+  width: 110px;
   height: 1px;
-  margin: 11px auto;
+  margin: 13px auto;
+
   background: linear-gradient(
     90deg,
     transparent,
@@ -138,8 +115,8 @@ html, body {
 .subtitle {
   font-family: Arial, sans-serif;
   font-size: 10px;
-  line-height: 1.6;
-  letter-spacing: 1.1px;
+  line-height: 1.7;
+  letter-spacing: 1px;
   color: #e2d3aa;
 }
 
@@ -148,17 +125,31 @@ html, body {
   letter-spacing: 1.5px;
 }
 
-/* GAMBAR HALAMAN PERTAMA */
-.first-page img {
-  flex: 1;
-  min-height: 0;
+/* GAMBAR UNDANGAN MENYAMBUNG */
+.invitation-images {
+  width: 100%;
+  display: block;
+  margin: 0;
+  padding: 0;
+  line-height: 0;
+  font-size: 0;
+}
+
+.invitation-images img {
+  display: block;
+  width: 100%;
   height: auto;
+  max-width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
   object-fit: contain;
 }
 
 /* EFEK GLOSSY */
 .gloss {
-  position: absolute;
+  position: fixed;
   inset: 0;
   z-index: 5;
   pointer-events: none;
@@ -173,98 +164,85 @@ html, body {
   width: 55%;
   height: 300%;
   transform: rotate(25deg);
+
   background: linear-gradient(
     90deg,
     transparent,
     rgba(255,255,255,.025),
-    rgba(255,255,255,.11),
+    rgba(255,255,255,.09),
     rgba(255,255,255,.025),
     transparent
   );
-  animation: shine 8s ease-in-out infinite;
+
+  animation: shine 9s ease-in-out infinite;
 }
 
 @keyframes shine {
   0%, 55% {
     left: -100%;
   }
+
   100% {
     left: 180%;
   }
 }
 
-/* NAVIGASI */
-.nav {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 0;
-  pointer-events: none;
-  z-index: 8;
-}
+/* PANAH SCROLL */
+.scroll-arrow {
+  position: fixed;
+  bottom: 19px;
+  right: max(19px, calc((100vw - 620px) / 2 + 19px));
 
-.nav button {
-  pointer-events: auto;
-  width: 37px;
-  height: 37px;
+  width: 39px;
+  height: 39px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  color: #f4e5b9;
+  background: rgba(20,45,29,.8);
+  border: 1px solid rgba(220,195,130,.5);
   border-radius: 50%;
-  border: 1px solid rgba(220,195,130,.35);
+
+  font-size: 22px;
   cursor: pointer;
-  color: #f5e8c5;
-  background: rgba(20,45,29,.78);
+  z-index: 10;
+
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
-  font-size: 21px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  box-shadow: 0 3px 12px #0003;
+
+  box-shadow: 0 3px 15px #0005;
+
+  transition: opacity .3s, transform .3s;
+  animation: arrowMove 1.6s ease-in-out infinite;
 }
 
-.nav button:disabled {
-  opacity: .15;
+@keyframes arrowMove {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(5px);
+  }
 }
 
-/* INDIKATOR HALAMAN */
-.dots {
-  position: absolute;
-  bottom: 17px;
-  left: 0;
-  right: 0;
-  display: flex;
-  justify-content: center;
-  gap: 8px;
-  z-index: 9;
+.scroll-arrow.hidden {
+  opacity: 0;
+  pointer-events: none;
 }
 
-.dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.4);
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-}
-
-.dot.active {
-  width: 22px;
-  border-radius: 8px;
-  background: #e5cc8d;
-  box-shadow: 0 0 8px #e5cc8d88;
-}
-
-/* TOMBOL PEMBUKA */
+/* PEMBUKA UNDANGAN */
 .start-screen {
-  position: absolute;
+  position: fixed;
   inset: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(13,34,22,.62);
+
+  background: rgba(13,34,22,.72);
   padding: 24px;
   z-index: 20;
 }
@@ -272,13 +250,17 @@ html, body {
 .start {
   border: 1px solid #d5bd7e;
   border-radius: 30px;
-  padding: 15px 28px;
+  padding: 15px 29px;
+
   font-size: 14px;
   letter-spacing: .8px;
+
   color: #f6e9c7;
-  background: rgba(20,45,29,.85);
+  background: rgba(20,45,29,.9);
+
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
+
   box-shadow: 0 5px 25px #0005;
   cursor: pointer;
   font-family: Georgia, serif;
@@ -288,24 +270,8 @@ html, body {
   transform: scale(.97);
 }
 
-/* PETUNJUK */
-.hint {
-  position: absolute;
-  bottom: 44px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  color: white;
-  font-family: Arial, sans-serif;
-  font-size: 10px;
-  text-shadow: 0 1px 4px #000;
-  pointer-events: none;
-  z-index: 7;
-}
-
-@media(min-width:621px) {
+@media (min-width:621px) {
   .viewer {
-    height: min(100vh,900px);
     box-shadow: 0 0 40px #0008;
   }
 }
@@ -314,15 +280,9 @@ html, body {
 
 <body>
 
-<div class="app">
+<main class="viewer" id="viewer">
 
-<main class="viewer" id="viewer" aria-label="Undangan digital">
-
-<div class="track" id="track">
-
-<!-- HALAMAN 1 -->
-<section class="page first-page">
-
+  <!-- KOP UNDANGAN -->
   <header class="cover-heading">
 
     <div class="eyebrow">
@@ -346,50 +306,35 @@ html, body {
 
   </header>
 
-  <img src="halaman-1.jpg" alt="Halaman pertama undangan">
+  <!-- TIGA FOTO MENYAMBUNG -->
+  <div class="invitation-images">
 
-</section>
+    <img
+      src="halaman-1.jpg"
+      alt="Bagian pertama undangan"
+    >
 
-<!-- HALAMAN 2 -->
-<section class="page">
-  <img src="halaman-2.jpg" alt="Halaman kedua undangan">
-</section>
+    <img
+      src="halaman-2.jpg"
+      alt="Bagian kedua undangan"
+    >
 
-<!-- HALAMAN 3 -->
-<section class="page">
-  <img src="halaman-3.jpg" alt="Halaman ketiga undangan">
-</section>
+    <img
+      src="halaman-3.jpg"
+      alt="Bagian ketiga undangan"
+    >
 
-</div>
+  </div>
+
+</main>
 
 <!-- EFEK KILAP -->
 <div class="gloss"></div>
 
-<!-- NAVIGASI -->
-<div class="nav">
-
-  <button id="prev" aria-label="Halaman sebelumnya">
-    ↑
-  </button>
-
-  <button id="next" aria-label="Halaman berikutnya">
-    ↓
-  </button>
-
-</div>
-
-<!-- INDIKATOR -->
-<div class="dots" id="dots">
-
-  <button class="dot active" aria-label="Halaman 1"></button>
-  <button class="dot" aria-label="Halaman 2"></button>
-  <button class="dot" aria-label="Halaman 3"></button>
-
-</div>
-
-<div class="hint">
-  Geser ke atas atau bawah untuk berpindah halaman
-</div>
+<!-- PANAH PENUNJUK -->
+<button class="scroll-arrow" id="scrollArrow" aria-label="Gulir ke bawah">
+  ↓
+</button>
 
 <!-- PEMBUKA -->
 <div class="start-screen" id="startScreen">
@@ -400,135 +345,73 @@ html, body {
 
 </div>
 
-<!-- MUSIK OTOMATIS -->
+<!-- MUSIK -->
 <audio id="audio" src="musik.mp3" loop preload="none"></audio>
-
-</main>
-</div>
 
 <script>
 
-const track = document.getElementById('track');
 const viewer = document.getElementById('viewer');
-
-const prev = document.getElementById('prev');
-const next = document.getElementById('next');
-
-const dots = [...document.querySelectorAll('.dot')];
-
 const audio = document.getElementById('audio');
 const startScreen = document.getElementById('startScreen');
 const openBtn = document.getElementById('openBtn');
+const scrollArrow = document.getElementById('scrollArrow');
 
-let page = 0;
-let musicOn = false;
-
-let startX = 0;
-let startY = 0;
-
-const totalPages = 3;
-
-/* PINDAH HALAMAN */
-function show(n) {
-
-  page = Math.max(0, Math.min(totalPages - 1, n));
-
-  track.style.transform =
-    `translateY(-${page * 100}%)`;
-
-  dots.forEach((dot, i) => {
-    dot.classList.toggle('active', i === page);
-  });
-
-  prev.disabled = page === 0;
-  next.disabled = page === totalPages - 1;
-
-}
-
-/* TOMBOL NAVIGASI */
-prev.onclick = () => show(page - 1);
-next.onclick = () => show(page + 1);
-
-/* INDIKATOR HALAMAN */
-dots.forEach((dot, i) => {
-  dot.onclick = () => show(i);
-});
-
-/* BUKA UNDANGAN + MUSIK OTOMATIS */
+/* BUKA UNDANGAN DAN PUTAR MUSIK */
 openBtn.onclick = () => {
 
   startScreen.style.display = 'none';
 
-  audio.play().then(() => {
-
-    musicOn = true;
-
-  }).catch(error => {
-
+  audio.play().catch(error => {
     console.log('Musik gagal diputar:', error);
-
   });
 
 };
 
-/* GESER LAYAR HP */
-viewer.addEventListener('touchstart', e => {
+/* PANAH SCROLL */
+scrollArrow.onclick = () => {
 
-  startX = e.changedTouches[0].clientX;
-  startY = e.changedTouches[0].clientY;
+  const atBottom =
+    viewer.scrollTop + viewer.clientHeight >=
+    viewer.scrollHeight - 10;
 
-}, { passive: true });
+  if (atBottom) {
 
-viewer.addEventListener('touchend', e => {
+    viewer.scrollTo({
+      top: 0,
+      behavior: 'smooth'
+    });
 
-  const dx = e.changedTouches[0].clientX - startX;
-  const dy = e.changedTouches[0].clientY - startY;
+  } else {
 
-  if (
-    Math.abs(dy) > 45 &&
-    Math.abs(dy) > Math.abs(dx)
-  ) {
-
-    show(page + (dy < 0 ? 1 : -1));
-
-  }
-
-}, { passive: true });
-
-/* GESER MOUSE / DESKTOP */
-viewer.addEventListener('pointerdown', e => {
-
-  if (e.pointerType === 'mouse') {
-
-    startX = e.clientX;
-    startY = e.clientY;
+    viewer.scrollBy({
+      top: viewer.clientHeight * 0.75,
+      behavior: 'smooth'
+    });
 
   }
 
-});
+};
 
-viewer.addEventListener('pointerup', e => {
+/* SEMBUNYIKAN PANAH SAAT MENCAPAI BAWAH */
+viewer.addEventListener('scroll', () => {
 
-  if (e.pointerType === 'mouse') {
+  const atBottom =
+    viewer.scrollTop + viewer.clientHeight >=
+    viewer.scrollHeight - 10;
 
-    const dx = e.clientX - startX;
-    const dy = e.clientY - startY;
+  if (atBottom) {
 
-    if (
-      Math.abs(dy) > 45 &&
-      Math.abs(dy) > Math.abs(dx)
-    ) {
+    scrollArrow.textContent = '↑';
+    scrollArrow.classList.remove('hidden');
 
-      show(page + (dy < 0 ? 1 : -1));
+  } else {
 
-    }
+    scrollArrow.textContent = '↓';
+    scrollArrow.classList.remove('hidden');
 
   }
 
 });
-
-/* MULAI DARI HALAMAN PERTAMA */
-show(0);
 
 </script>
 
